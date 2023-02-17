@@ -15,8 +15,20 @@ Including another URLconf
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
 from django.contrib import admin
-from django.urls import path
+from django.urls import path, include
+from django.http import JsonResponse
+
+def healthcheck(_request):
+    return JsonResponse({"status": "ok"})
 
 urlpatterns = [
+    path("", healthcheck, name="healthcheck"),
     path('admin/', admin.site.urls),
+    path('lending/', include('lending.urls')),
+    path('dex/', include('dex.urls')),
+    path('liquidity/', include('liquidity.urls')),
+    path('aggregator/', include('aggregator.urls')),
+    path('stablecoin/', include('stablecoin.urls')),
+    path('derivatives/', include('derivatives.urls')),
+    path('governance/', include('governance.urls')),
 ]
