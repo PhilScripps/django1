@@ -49,3 +49,4 @@ staticfiles/
 github_accounts.csv
 project_description.txt
 temp.txt
+.DS_Store
